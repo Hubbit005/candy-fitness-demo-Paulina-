@@ -1,0 +1,59 @@
+---
+// Zdjęcie z public/img/ albo elegancki placeholder, gdy pliku nie ma.
+// Wystarczy wgrać plik o podanej nazwie i przebudować stronę (push na GitHub).
+import { url, publicFileExists } from '../lib/utils';
+interface Props {
+  file: string;              // np. 'hero.webp'
+  alt: string;
+  caption?: string;          // podpis placeholdera
+  captionTop?: boolean;      // podpis u góry (gdy na dole jest nakładka z tekstem)
+  class?: string;
+  eager?: boolean;
+  width?: number;
+  height?: number;
+}
+const { file, alt, caption = 'zdjęcie studia', captionTop = false, class: cls = '', eager = false, width = 1200, height = 900 } = Astro.props;
+const exists = publicFileExists(`img/${file}`);
+---
+{exists ? (
+  <img
+    class:list={['photo', cls]}
+    src={url(`img/${file}`)}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={eager ? 'high' : 'auto'}
+  />
+) : (
+  <div class:list={['photo', 'photo--ph', cls]} role="img" aria-label={`${alt} (miejsce na zdjęcie)`}>
+    <svg class="ph-candy ph-a" viewBox="0 0 120 64" aria-hidden="true"><path d="M26 32 4 14v36z" fill="#fff" opacity=".55"/><path d="M94 32l22-18v36z" fill="#fff" opacity=".55"/><ellipse cx="60" cy="32" rx="38" ry="26" fill="#fff" opacity=".35"/></svg>
+    <svg class="ph-candy ph-b" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="#fff" opacity=".28"/></svg>
+    <svg class="ph-candy ph-c" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="#fff" opacity=".3"/></svg>
+    <span class:list={["ph-caption", { "ph-caption--top": captionTop }]}>
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      {caption}
+    </span>
+  </div>
+)}
+<style>
+  .photo { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+  .photo--ph {
+    position: relative; overflow: hidden; min-height: 220px;
+    background:
+      radial-gradient(120% 90% at 85% 10%, #FFD1E6 0%, transparent 55%),
+      radial-gradient(90% 80% at 10% 100%, #D6337F 0%, transparent 60%),
+      linear-gradient(140deg, #FF8CC0 0%, #FF4D9D 55%, #D6337F 100%);
+  }
+  .ph-candy { position: absolute; }
+  .ph-a { width: 46%; top: 16%; left: 27%; transform: rotate(-14deg); }
+  .ph-b { width: 30%; bottom: -8%; right: -6%; }
+  .ph-c { width: 14%; top: 10%; left: 8%; }
+  .ph-caption {
+    position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255, 255, 255, .88); color: var(--plum); font-size: .78rem; font-weight: 500;
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .ph-caption--top { bottom: auto; top: 14px; left: auto; right: 14px; }
+</style>

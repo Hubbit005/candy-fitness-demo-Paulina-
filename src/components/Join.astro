@@ -1,0 +1,70 @@
+---
+---
+<section class="section join-section" id="dolacz" aria-labelledby="join-title">
+  <div class="container join">
+    <div class="join__intro reveal">
+      <p class="eyebrow">Dołącz do zespołu</p>
+      <h2 id="join-title">Szukamy instruktorek i&nbsp;instruktorów</h2>
+      <p>Prowadzisz zajęcia fitness, pilates albo taneczne? Wypełnij krótki formularz. Zgłoszenie trafi prosto do Pauliny, bez szukania jej na Messengerze.</p>
+    </div>
+    <div class="card join__card reveal">
+      <form novalidate data-join-form>
+        <div class="form-alert" role="alert" data-join-alert></div>
+        <div class="form-grid form-grid--2">
+          <div class="field">
+            <label for="jn-name">Imię</label>
+            <input id="jn-name" name="name" type="text" autocomplete="given-name" required />
+            <span class="field-error" id="jn-name-err"></span>
+          </div>
+          <div class="field">
+            <label for="jn-phone">Telefon</label>
+            <input id="jn-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required />
+            <span class="field-error" id="jn-phone-err"></span>
+          </div>
+          <div class="field span-2">
+            <label for="jn-email">E-mail</label>
+            <input id="jn-email" name="email" type="email" inputmode="email" autocomplete="email" required />
+            <span class="field-error" id="jn-email-err"></span>
+          </div>
+          <div class="field span-2">
+            <label for="jn-classes">Co chcesz prowadzić</label>
+            <input id="jn-classes" name="classes" type="text" placeholder="np. pilates, zumba, trening obwodowy" required />
+            <span class="field-error" id="jn-classes-err"></span>
+          </div>
+          <div class="field span-2">
+            <label for="jn-qual">Kwalifikacje</label>
+            <textarea id="jn-qual" name="qualifications" rows="3" placeholder="Kursy, certyfikaty, doświadczenie"></textarea>
+          </div>
+          <div class="field span-2">
+            <label for="jn-avail">Dostępność (dni i godziny)</label>
+            <input id="jn-avail" name="availability" type="text" placeholder="np. wtorki i czwartki po 17:00" required />
+            <span class="field-error" id="jn-avail-err"></span>
+          </div>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="consent" required />
+          <span>Zgadzam się na przetwarzanie moich danych przez Candy Fitness Paulina Szymko w celu rekrutacji.</span>
+        </label>
+        <span class="field-error" data-join-consent-err></span>
+        <button type="submit" class="btn btn--block">Wyślij zgłoszenie</button>
+        <p class="tiny">Demo: zgłoszenie zostaje w Twojej przeglądarce i nigdzie nie jest wysyłane.</p>
+      </form>
+      <div class="join__done" data-join-done hidden tabindex="-1">
+        <div class="success">
+          <div class="success__icon"><svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1F9B78" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Dziękujemy, <span data-join-name></span>!</h3>
+          <p>Zgłoszenie przyjęte (demo). Paulina odezwie się, żeby umówić rozmowę.</p>
+          <button type="button" class="btn btn--ghost" data-join-again>Wyślij kolejne zgłoszenie</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .join-section { background: linear-gradient(180deg, var(--bg) 0%, #FFE3EF 100%); }
+  .join { display: grid; gap: 28px; }
+  .join__card { padding: 24px 20px; }
+  .join__done:focus { outline: none; }
+  .tiny { font-size: .8rem; color: var(--muted); margin: 12px 0 0; text-align: center; }
+  @media (min-width: 960px) { .join { grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; } .join__card { padding: 32px; } .join__intro { position: sticky; top: calc(var(--nav-h) + 32px); } }
+</style>

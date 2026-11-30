@@ -1,0 +1,57 @@
+---
+import pricing from '../data/pricing.json';
+import { formatPrice } from '../lib/utils';
+---
+<section class="section" id="cennik" aria-labelledby="cennik-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Cennik</p>
+      <h2 id="cennik-title">Kup karnet online, zanim dopijesz kawę</h2>
+      <p>Płacisz BLIK-iem, kartą albo przelewem. Karnet działa od razu, bez wymiany wiadomości i szukania drobnych.</p>
+    </div>
+    <ul class="price-grid">
+      {pricing.passes.map((p) => (
+        <li class:list={['price card reveal', { 'price--featured': p.featured }]}>
+          {p.featured && <span class="price__badge">{p.badge}</span>}
+          <h3>{p.name}</h3>
+          <p class="price__amount"><strong>{formatPrice(p.price)}</strong></p>
+          <p class="price__unit">{p.unit}</p>
+          <ul class="price__perks">
+            {p.perks.map((x) => <li>{x}</li>)}
+          </ul>
+          <button type="button" class:list={['btn btn--block', { 'btn--ghost': !p.featured }]} data-buy={p.id}>
+            Kup karnet online<span class="sr-only">: {p.name}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <p class="demo-note reveal">
+      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v5M12 16.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      {pricing.note}
+    </p>
+  </div>
+</section>
+<style>
+  .price-grid { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 16px; }
+  .price { position: relative; padding: 26px 22px 22px; display: flex; flex-direction: column; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+  .price:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .price h3 { font-size: 1.2rem; margin-bottom: 10px; }
+  .price__amount { margin: 0; }
+  .price__amount strong { font-family: var(--font-head); font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .price__unit { color: var(--muted); font-size: .9rem; margin: 6px 0 16px; }
+  .price__perks { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; font-size: .95rem; flex: 1; }
+  .price__perks li { display: flex; gap: 8px; align-items: flex-start; }
+  .price__perks li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: .55em; border-radius: 50%; background: var(--pink); }
+  .price--featured { background: var(--plum); color: #fff; border-color: var(--plum); box-shadow: var(--shadow-lg); }
+  .price--featured .price__unit { color: #E9CFE0; }
+  .price--featured .price__perks li::before { background: var(--mint); }
+  .price--featured .btn { --btn-bg: var(--pink-dark); }
+  .price--featured .btn:hover { --btn-bg: var(--pink-ink); }
+  .price__badge { position: absolute; top: -13px; left: 22px; background: var(--mint); color: var(--plum); font-size: .78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+  @media (min-width: 720px) { .price-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) {
+    .price-grid { grid-template-columns: repeat(4, 1fr); align-items: stretch; }
+    .price--featured { transform: translateY(-10px); }
+    .price--featured:hover { transform: translateY(-14px); }
+  }
+</style>

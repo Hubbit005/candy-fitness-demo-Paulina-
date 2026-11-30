@@ -1,0 +1,184 @@
+---
+import pricing from '../data/pricing.json';
+import Photo from './Photo.astro';
+import { formatPrice } from '../lib/utils';
+const pt = pricing.personal;
+---
+<section class="section section--white" id="trening-personalny" aria-labelledby="pt-title">
+  <div class="container">
+    <div class="pt-top">
+      <div class="section-head reveal">
+        <p class="eyebrow">Trening personalny</p>
+        <h2 id="pt-title">Trening 1:1 albo w parze, w prywatnym studio</h2>
+        <p>Plan dopasowany do Twojego celu i poziomu. Trenujemy bez tłumu i bez czekania na sprzęt, a ja pilnuję techniki przez cały trening.</p>
+      </div>
+      <div class="pt-photo reveal">
+        <Photo file="personal.webp" alt="Trening personalny w Candy Fitness" caption="zdjęcie z treningu personalnego" width={900} height={600} />
+      </div>
+    </div>
+
+    <ul class="pt-packages">
+      {pt.packages.map((p) => (
+        <li class:list={['pkg card reveal', { 'pkg--featured': p.featured }]}>
+          {p.badge && <span class="pkg__badge">{p.badge}</span>}
+          <div>
+            <h3>{p.name}</h3>
+            <p class="pkg__unit">{p.unit}</p>
+          </div>
+          <p class="pkg__price">{formatPrice(p.price)}</p>
+          <button type="button" class="btn btn--sm btn--ghost" data-buy={p.id}>Kup pakiet<span class="sr-only">: {p.name}</span></button>
+        </li>
+      ))}
+    </ul>
+    <p class="demo-note">{pricing.note}</p>
+
+    <!-- Widżet rezerwacji w stylu Cal.com. W produkcji: embed Cal.com (instrukcja w src/scripts/personal.ts). -->
+    <div class="booker card reveal" id="rezerwacja-pt" data-pt-booker data-step="pick">
+      <div class="booker__aside">
+        <p class="eyebrow">Rezerwacja online</p>
+        <h3>Wybierz termin treningu</h3>
+        <ul class="booker__meta">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>{pt.sessionMin} minut</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Studio, ul. Szarych Szeregów 1b/3</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="2"/></svg><span data-pt-range></span></li>
+        </ul>
+        <p class="booker__hint">Terminy: pn–pt rano i w południe, w soboty przed południem.</p>
+      </div>
+
+      <div class="booker__main">
+        <div data-pt-step="pick">
+          <div class="cal">
+            <div class="cal__grid" data-pt-days role="group" aria-label="Dni w kalendarzu"></div>
+          </div>
+          <div class="times">
+            <h4 class="times__title" data-pt-slots-title aria-live="polite">Wybierz dzień</h4>
+            <div class="times__list" data-pt-slots></div>
+          </div>
+        </div>
+
+        <div data-pt-step="form" hidden>
+          <button type="button" class="link-back" data-pt-back>← Zmień termin</button>
+          <div class="summary" data-pt-summary></div>
+          <form novalidate data-pt-form>
+            <div class="form-alert" role="alert" data-pt-alert></div>
+            <div class="form-grid form-grid--2">
+              <div class="field">
+                <label for="pt-name">Imię</label>
+                <input id="pt-name" name="name" type="text" autocomplete="given-name" required />
+                <span class="field-error" id="pt-name-err"></span>
+              </div>
+              <div class="field">
+                <label for="pt-phone">Telefon</label>
+                <input id="pt-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required />
+                <span class="field-error" id="pt-phone-err"></span>
+              </div>
+              <div class="field">
+                <label for="pt-email">E-mail</label>
+                <input id="pt-email" name="email" type="email" inputmode="email" autocomplete="email" required />
+                <span class="field-error" id="pt-email-err"></span>
+              </div>
+              <div class="field">
+                <label for="pt-type">Rodzaj treningu</label>
+                <select id="pt-type" name="type">
+                  <option value="1:1">Indywidualnie (1:1)</option>
+                  <option value="para">W parze</option>
+                </select>
+              </div>
+              <div class="field span-2">
+                <label for="pt-goal">Twój cel (opcjonalnie)</label>
+                <textarea id="pt-goal" name="goal" rows="3" placeholder="np. chcę wrócić do ruchu po przerwie"></textarea>
+              </div>
+            </div>
+            <label class="check">
+              <input type="checkbox" name="consent" required />
+              <span>Zgadzam się na przetwarzanie moich danych przez Candy Fitness Paulina Szymko w celu obsługi rezerwacji.</span>
+            </label>
+            <span class="field-error" data-pt-consent-err></span>
+            <button type="submit" class="btn btn--block">Rezerwuję trening</button>
+          </form>
+        </div>
+
+        <div data-pt-step="done" hidden tabindex="-1">
+          <div class="success">
+            <div class="success__icon"><svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1F9B78" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Trening zarezerwowany</h3>
+            <p class="muted" data-pt-done-text></p>
+          </div>
+          <div class="summary" data-pt-summary></div>
+          <div class="done-actions">
+            <button type="button" class="btn" data-pt-ics>Dodaj do kalendarza</button>
+            <button type="button" class="btn btn--ghost" data-pt-again>Zarezerwuj kolejny termin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pt-top { display: grid; gap: 24px; margin-bottom: 32px; align-items: end; }
+  .pt-top .section-head { margin-bottom: 0; }
+  .pt-photo { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 10; box-shadow: var(--shadow); }
+  .pt-photo :global(.photo) { height: 100%; }
+  .pt-packages { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 12px; }
+  .pkg { position: relative; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "info price" "btn btn"; gap: 12px 16px; align-items: center; padding: 20px; background: var(--bg); box-shadow: none; }
+  .pkg > div { grid-area: info; }
+  .pkg h3 { margin: 0 0 2px; font-size: 1.12rem; }
+  .pkg__unit { margin: 0; color: var(--muted); font-size: .9rem; }
+  .pkg__price { grid-area: price; margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.7rem; letter-spacing: -0.02em; }
+  .pkg .btn { grid-area: btn; }
+  .pkg--featured { border: 2px solid var(--pink); background: #fff; }
+  .pkg__badge { position: absolute; top: -12px; right: 18px; background: var(--pink-dark); color: #fff; font-size: .75rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+
+  .booker { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; }
+  .booker__aside { padding: 22px 22px 6px; }
+  .booker__aside h3 { font-size: 1.45rem; }
+  .booker__meta { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; color: var(--muted); font-size: .93rem; }
+  .booker__meta li { display: flex; gap: 10px; align-items: center; }
+  .booker__meta svg { flex: none; color: var(--pink-dark); }
+  .booker__hint { font-size: .85rem; color: var(--muted); margin: 0; }
+  .booker__main { padding: 16px 22px 24px; }
+  .booker__main > div > :global(*:first-child) { margin-top: 0; }
+
+  .cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; max-width: 420px; }
+  :global(.cal__wd) { text-align: center; font-size: .75rem; font-weight: 600; color: var(--muted); padding-bottom: 4px; }
+  :global(.cal__day) {
+    position: relative; aspect-ratio: 1; min-height: 40px; border-radius: 12px; padding: 0; border: 0; background: transparent; cursor: pointer;
+    font-weight: 600; font-size: .98rem; display: grid; place-items: center; transition: background-color .2s, color .2s, transform .15s;
+  }
+  :global(.cal__day:disabled) { color: #B9A8B4; cursor: default; }
+  :global(.cal__day.has-free) { background: var(--pink-soft); color: var(--plum); }
+  :global(.cal__day.has-free)::after { content: ""; position: absolute; bottom: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--pink-dark); }
+  :global(.cal__day.has-free:hover) { background: #FFD1E6; transform: translateY(-1px); }
+  :global(.cal__day.is-today) span { text-decoration: underline; text-underline-offset: 3px; }
+  :global(.cal__day.is-sel) { background: var(--pink-dark) !important; color: #fff !important; }
+  :global(.cal__day.is-sel)::after { background: #fff; }
+
+  .times { margin-top: 22px; }
+  .times__title { font-family: var(--font-head); font-size: 1.1rem; margin: 0 0 12px; }
+  .times__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+  :global(.cal__slot) {
+    min-height: 48px; border-radius: 12px; border: 1.5px solid var(--pink-dark); background: #fff; color: var(--pink-ink);
+    font-weight: 700; font-size: 1rem; cursor: pointer; transition: background-color .2s, color .2s, transform .15s var(--ease);
+  }
+  :global(.cal__slot:hover) { background: var(--pink-dark); color: #fff; transform: translateY(-2px); }
+  :global(.cal__empty) { grid-column: 1 / -1; color: var(--muted); font-size: .93rem; margin: 0; background: var(--bg); padding: 14px 16px; border-radius: 12px; }
+  .link-back { background: none; border: 0; padding: 8px 0; margin-bottom: 8px; color: var(--pink-ink); font-weight: 600; cursor: pointer; }
+  .done-actions { display: grid; gap: 10px; }
+  .muted { color: var(--muted); }
+  [data-pt-step="done"]:focus { outline: none; }
+
+  @media (min-width: 720px) { .pt-packages { grid-template-columns: repeat(3, 1fr); } .pkg { grid-template-columns: 1fr; grid-template-areas: "info" "price" "btn"; } .done-actions { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 820px) {
+    .booker { grid-template-columns: 300px minmax(0, 1fr); }
+    .booker__aside { border-right: 1px solid var(--line); padding: 30px 26px; }
+    .booker__main { padding: 30px; }
+    .booker__main > [data-pt-step="pick"] { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; }
+    .booker__main > [data-pt-step="pick"][hidden] { display: none; }
+    .times { margin-top: 0; }
+    .times__list { grid-template-columns: 1fr; max-height: 330px; overflow-y: auto; }
+  }
+  @media (min-width: 1024px) {
+    .pt-top { grid-template-columns: 1.1fr .9fr; gap: 56px; }
+  }
+</style>

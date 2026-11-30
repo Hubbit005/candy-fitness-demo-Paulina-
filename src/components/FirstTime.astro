@@ -1,0 +1,57 @@
+---
+import Photo from './Photo.astro';
+import { url } from '../lib/utils';
+const steps = [
+  { t: 'Wybierz zajęcia z grafiku', d: 'Na start polecamy zajęcia z jedną lub dwiema kropkami intensywności.' },
+  { t: 'Zapisz się online w 30 sekund', d: 'Imię, telefon, e-mail i gotowe. Od razu widzisz potwierdzenie.' },
+  { t: 'Przyjdź 10 minut wcześniej, resztą zajmę się ja', d: 'Pokażę Ci studio, dobierzemy obciążenie i ruszamy.' },
+];
+const bring = ['Wygodny strój', 'Obuwie zmienne', 'Woda', 'Ręcznik'];
+---
+<section class="section section--white" id="pierwszy-raz" aria-labelledby="first-title">
+  <div class="container first">
+    <div class="first__media reveal">
+      <Photo file="group-class.webp" alt="Grupa podczas zajęć w Candy Fitness" caption="zdjęcie zajęć grupowych" width={900} height={1000} />
+    </div>
+    <div class="first__text">
+      <div class="section-head reveal">
+        <p class="eyebrow">Pierwszy raz w Candy</p>
+        <h2 id="first-title">Nie musisz być w formie, żeby zacząć</h2>
+        <p>Grupy są małe, więc widzę każdą osobę i pomagam z techniką. Tempo dopasujesz do siebie.</p>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step reveal">
+            <span class="step__n" aria-hidden="true">{i + 1}</span>
+            <div><h3>{s.t}</h3><p>{s.d}</p></div>
+          </li>
+        ))}
+      </ol>
+      <div class="bring reveal">
+        <h3>Co zabrać</h3>
+        <ul>
+          {bring.map((b) => <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{b}</li>)}
+        </ul>
+      </div>
+      <a class="btn reveal" href={url('#grafik')}>Wybierz pierwsze zajęcia <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<style>
+  .first { display: grid; gap: 36px; align-items: center; }
+  .first__media { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3.4; box-shadow: var(--shadow); }
+  .first__media :global(.photo) { height: 100%; }
+  .steps { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; }
+  .step { display: flex; gap: 16px; align-items: flex-start; background: var(--bg); border-radius: var(--r); padding: 18px; }
+  .step__n { flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--pink-dark); color: #fff; display: grid; place-items: center; font-family: var(--font-head); font-weight: 800; font-size: 1.3rem; }
+  .step h3 { font-size: 1.1rem; margin: 2px 0 4px; }
+  .step p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .bring { margin-bottom: 28px; }
+  .bring h3 { font-size: 1.1rem; }
+  .bring ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .bring li { display: inline-flex; align-items: center; gap: 6px; background: var(--mint-soft); color: #134E3E; border-radius: 999px; padding: 8px 14px; font-weight: 500; font-size: .93rem; }
+  @media (min-width: 960px) {
+    .first { grid-template-columns: .9fr 1.1fr; gap: 64px; }
+    .first__media { aspect-ratio: 4 / 5; }
+  }
+</style>

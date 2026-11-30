@@ -1,0 +1,13 @@
+[
+  { "id": "candy-shape", "name": "Candy Shape", "intensity": 2, "durationMin": 55, "description": "Trening całego ciała z hantlami i gumami. Równe tempo i czas na poprawną technikę." },
+  { "id": "sexy-pupa", "name": "Sexy Pupa", "intensity": 2, "durationMin": 55, "description": "Pośladki i nogi w roli głównej. Przysiady, wykroki, gumy i sporo śmiechu między seriami." },
+  { "id": "body-candy", "name": "Body Candy", "intensity": 2, "durationMin": 55, "description": "Ćwiczenia siłowe i kondycyjne na całe ciało w jednym treningu. Dobry wybór, jeśli lubisz urozmaicenie." },
+  { "id": "candy-circuit", "name": "Candy Circuit – stacje", "intensity": 3, "durationMin": 55, "description": "Trening obwodowy na stacjach. Co chwilę zmieniasz sprzęt, więc nie ma czasu na nudę." },
+  { "id": "gora-brzuch", "name": "30/30 Góra i brzuch", "intensity": 2, "durationMin": 55, "description": "Pierwsza część na ramiona, plecy i klatkę, druga na brzuch. Prosty plan, konkretna robota." },
+  { "id": "pilates-strong", "name": "Pilates Strong", "intensity": 2, "durationMin": 55, "description": "Pilates w mocniejszej wersji: kontrola ruchu, stabilizacja i praca w wolnym tempie." },
+  { "id": "candy-pump", "name": "Candy Pump", "intensity": 2, "durationMin": 55, "description": "Trening z obciążeniem w rytm muzyki. Dużo powtórzeń i równe tempo od początku do końca." },
+  { "id": "zumba", "name": "Zumba", "intensity": 2, "durationMin": 55, "description": "Taneczne zajęcia do latynoskich rytmów. Nie musisz umieć tańczyć, wystarczy dobry humor." },
+  { "id": "full-body", "name": "Full Body", "intensity": 2, "durationMin": 55, "description": "Całe ciało w jednej godzinie: część siłowa, kondycyjna i rozciąganie na koniec." },
+  { "id": "full-body-tabata", "name": "Full Body Tabata", "intensity": 3, "durationMin": 55, "description": "Krótkie interwały: 20 sekund pracy, 10 sekund przerwy. Dla tych, które lubią się porządnie zmęczyć." },
+  { "id": "candy-pilates-mobility", "name": "Candy Pilates Mobility", "intensity": 1, "durationMin": 55, "description": "Pilates połączony z ćwiczeniami mobilności. Spokojniejsze tempo i praca nad zakresem ruchu." }
+]

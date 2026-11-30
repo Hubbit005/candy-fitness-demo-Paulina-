@@ -1,0 +1,50 @@
+---
+import site from '../data/site.json';
+const s = site.facebookStats;
+---
+<section class="section section--white" id="opinie" aria-labelledby="reviews-title">
+  <div class="container reviews">
+    <div class="score card reveal">
+      <p class="eyebrow">Opinie</p>
+      <h2 id="reviews-title" class="sr-only">Opinie klientek</h2>
+      <p class="score__big">{s.recommendPercent}%</p>
+      <p class="score__label">poleca · {s.reviews} opinii na Facebooku</p>
+      <a class="btn" href={site.facebook} target="_blank" rel="noopener">Zobacz opinie na Facebooku <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+    <ul class="skeletons" aria-label="Miejsce na wybrane opinie">
+      {[0, 1, 2].map(() => (
+        <li class="skel reveal">
+          <div class="skel__line w90"></div>
+          <div class="skel__line w75"></div>
+          <div class="skel__line w60"></div>
+          <div class="skel__who"><span class="skel__avatar"></span><span class="skel__line w30"></span></div>
+          <p class="skel__cap">Tu wyświetlimy wybrane opinie Twoich klientek</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .reviews { display: grid; gap: 20px; }
+  .score { padding: 30px 26px; background: linear-gradient(150deg, #FF4D9D 0%, #D6337F 70%); color: #fff; border: 0; text-align: left; }
+  .score .eyebrow { color: #FFE3EF; }
+  .score .eyebrow::before { background: #fff; }
+  .score__big { font-family: var(--font-head); font-size: 5.5rem; font-weight: 800; line-height: .9; letter-spacing: -0.04em; margin: 0 0 8px; }
+  .score__label { font-size: 1.1rem; font-weight: 600; margin-bottom: 24px; }
+  .score .btn { --btn-bg: #fff; --btn-fg: var(--plum); box-shadow: none; }
+  .score .btn:hover { --btn-bg: var(--plum); --btn-fg: #fff; }
+  .skeletons { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .skel { background: var(--bg); border: 1.5px dashed var(--line); border-radius: var(--r); padding: 20px; display: grid; gap: 10px; }
+  .skel__line { height: 10px; border-radius: 999px; background: linear-gradient(90deg, #F6E1EB 0%, #FBEFF5 50%, #F6E1EB 100%); background-size: 200% 100%; animation: shimmer 2.4s linear infinite; }
+  .w90 { width: 90%; } .w75 { width: 75%; } .w60 { width: 60%; } .w30 { width: 30%; }
+  .skel__who { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+  .skel__avatar { width: 32px; height: 32px; border-radius: 50%; background: #F6E1EB; flex: none; }
+  .skel__cap { margin: 4px 0 0; font-size: .85rem; color: var(--muted); }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  @media (min-width: 960px) {
+    .reviews { grid-template-columns: .9fr 2fr; align-items: stretch; }
+    .skeletons { grid-template-columns: repeat(3, 1fr); }
+    .score { display: flex; flex-direction: column; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .skel__line { animation: none; } }
+</style>

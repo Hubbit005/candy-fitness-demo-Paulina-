@@ -1,0 +1,137 @@
+{
+  "note": "Ceny przykładowe w wersji demo",
+  "currency": "zł",
+  "passes": [
+    {
+      "id": "single",
+      "name": "Wejście jednorazowe",
+      "price": 30,
+      "unit": "1 zajęcia",
+      "perks": [
+        "Dowolne zajęcia z grafiku",
+        "Dobre na pierwszy raz"
+      ],
+      "featured": false
+    },
+    {
+      "id": "pass-4",
+      "name": "Karnet 4 wejścia",
+      "price": 110,
+      "unit": "ważny 30 dni",
+      "perks": [
+        "Raz w tygodniu",
+        "Dowolne zajęcia z grafiku"
+      ],
+      "featured": false
+    },
+    {
+      "id": "pass-8",
+      "name": "Karnet 8 wejść",
+      "price": 200,
+      "unit": "ważny 30 dni",
+      "perks": [
+        "Dwa razy w tygodniu",
+        "Dowolne zajęcia z grafiku",
+        "Najlepsza cena za wejście"
+      ],
+      "featured": true,
+      "badge": "Polecany"
+    },
+    {
+      "id": "open",
+      "name": "Karnet Open (miesiąc)",
+      "price": 260,
+      "unit": "30 dni bez limitu",
+      "perks": [
+        "Wszystkie zajęcia z grafiku",
+        "Dla tych, które chcą częściej"
+      ],
+      "featured": false
+    }
+  ],
+  "personal": {
+    "sessionMin": 60,
+    "slotStepMin": 30,
+    "daysAhead": 14,
+    "packages": [
+      {
+        "id": "pt-1",
+        "name": "Pojedynczy trening",
+        "price": 150,
+        "unit": "1 trening, 60 min"
+      },
+      {
+        "id": "pt-5",
+        "name": "Pakiet 5 treningów",
+        "price": 650,
+        "unit": "130 zł za trening",
+        "featured": true,
+        "badge": "Najlepszy start"
+      },
+      {
+        "id": "pt-10",
+        "name": "Pakiet 10 treningów",
+        "price": 1200,
+        "unit": "120 zł za trening"
+      }
+    ],
+    "availability": {
+      "1": [
+        [
+          "07:00",
+          "08:00"
+        ],
+        [
+          "12:00",
+          "15:00"
+        ]
+      ],
+      "2": [
+        [
+          "07:00",
+          "08:00"
+        ],
+        [
+          "12:00",
+          "15:00"
+        ]
+      ],
+      "3": [
+        [
+          "07:00",
+          "08:00"
+        ],
+        [
+          "12:00",
+          "15:00"
+        ]
+      ],
+      "4": [
+        [
+          "07:00",
+          "08:00"
+        ],
+        [
+          "12:00",
+          "15:00"
+        ]
+      ],
+      "5": [
+        [
+          "07:00",
+          "08:00"
+        ],
+        [
+          "12:00",
+          "15:00"
+        ]
+      ],
+      "6": [
+        [
+          "11:30",
+          "13:00"
+        ]
+      ]
+    }
+  }
+}

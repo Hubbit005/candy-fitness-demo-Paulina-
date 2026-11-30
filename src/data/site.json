@@ -1,0 +1,29 @@
+{
+  "name": "Candy Fitness Paulina Szymko",
+  "shortName": "Candy Fitness",
+  "owner": "Paulina Szymko",
+  "city": "Gorzów Wielkopolski",
+  "address": {
+    "street": "ul. Szarych Szeregów 1b/3",
+    "postalCode": "",
+    "city": "Gorzów Wielkopolski",
+    "country": "PL"
+  },
+  "phone": "+48 513 366 652",
+  "phoneHref": "tel:+48513366652",
+  "email": "Paulinaszymko25@gmail.com",
+  "facebook": "https://www.facebook.com/twojtrenerpaulinaszymko",
+  "instagram": "https://www.instagram.com/paulina.szymko.fitness",
+  "facebookStats": {
+    "followers": "1 993",
+    "recommendPercent": 100,
+    "reviews": 19
+  },
+  "maxGroupSize": 10,
+  "hashtag": "#FitnessZHumorem",
+  "mapEmbed": "https://www.google.com/maps?q=Szarych+Szeregów+1b,+Gorzów+Wielkopolski&output=embed",
+  "mapLink": "https://www.google.com/maps/search/?api=1&query=Szarych+Szeregów+1b,+Gorzów+Wielkopolski",
+  "demoBar": "Wersja demonstracyjna przygotowana dla Candy Fitness",
+  "credit": "Projekt i wykonanie: Hubert Skonieczny",
+  "copyrightYear": 2026
+}

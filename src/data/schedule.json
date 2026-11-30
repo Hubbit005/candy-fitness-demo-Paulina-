@@ -1,0 +1,36 @@
+{
+  "capacity": 10,
+  "randomTakenMin": 3,
+  "randomTakenMax": 9,
+  "days": [
+    { "key": "mon", "weekday": 1, "label": "Poniedziałek", "short": "Pn", "classes": [
+      { "time": "09:00", "classId": "candy-shape", "instructor": "Paulina" },
+      { "time": "17:10", "classId": "sexy-pupa", "instructor": "Paulina" },
+      { "time": "18:15", "classId": "candy-shape", "instructor": "Monika" }
+    ]},
+    { "key": "tue", "weekday": 2, "label": "Wtorek", "short": "Wt", "classes": [
+      { "time": "08:30", "classId": "sexy-pupa", "instructor": "Paulina" },
+      { "time": "17:00", "classId": "body-candy", "instructor": "Paulina" },
+      { "time": "18:10", "classId": "candy-circuit", "instructor": "Paulina" }
+    ]},
+    { "key": "wed", "weekday": 3, "label": "Środa", "short": "Śr", "classes": [
+      { "time": "09:00", "classId": "gora-brzuch", "instructor": "Paulina" },
+      { "time": "17:00", "classId": "pilates-strong", "instructor": "Paulina" },
+      { "time": "18:10", "classId": "candy-pump", "instructor": "Paulina" },
+      { "time": "20:00", "classId": "zumba", "instructor": "Paulina" }
+    ]},
+    { "key": "thu", "weekday": 4, "label": "Czwartek", "short": "Cz", "classes": [
+      { "time": "08:30", "classId": "candy-pump", "instructor": "Paulina" },
+      { "time": "17:00", "classId": "full-body", "instructor": "Paulina" },
+      { "time": "18:10", "classId": "sexy-pupa", "instructor": "Paulina" }
+    ]},
+    { "key": "fri", "weekday": 5, "label": "Piątek", "short": "Pt", "classes": [
+      { "time": "09:00", "classId": "sexy-pupa", "instructor": "Paulina" },
+      { "time": "17:10", "classId": "full-body-tabata", "instructor": "Paulina" }
+    ]},
+    { "key": "sat", "weekday": 6, "label": "Sobota", "short": "Sb", "classes": [
+      { "time": "09:00", "classId": "candy-circuit", "instructor": "Paulina" },
+      { "time": "10:10", "classId": "candy-pilates-mobility", "instructor": "Paulina" }
+    ]}
+  ]
+}

@@ -1,0 +1,33 @@
+---
+import site from '../data/site.json';
+import Photo from './Photo.astro';
+---
+<section class="section" id="o-mnie" aria-labelledby="about-title">
+  <div class="container about">
+    <div class="about__photo reveal">
+      <!-- Opcjonalnie: public/img/paulina.webp -->
+      <Photo file="paulina.webp" alt="Paulina Szymko, trenerka personalna" caption="zdjęcie Pauliny" width={800} height={1000} />
+    </div>
+    <div class="about__text reveal">
+      <p class="eyebrow">O mnie</p>
+      <h2 id="about-title">Cześć, jestem Paulina 🍬</h2>
+      <p class="lead">Jestem trenerką personalną i instruktorką fitness. W Candy Fitness trenujemy w małych grupach, w dobrej atmosferze i z humorem.</p>
+      <!-- TODO: [DO UZUPEŁNIENIA: certyfikaty i doświadczenie] -->
+      <div class="todo-box">Tu pojawią się Twoje certyfikaty i doświadczenie</div>
+      <p class="about__social">
+        <a class="chip" href={site.instagram} target="_blank" rel="noopener">Instagram</a>
+        <a class="chip" href={site.facebook} target="_blank" rel="noopener">Facebook · {site.facebookStats.followers} obserwujących</a>
+      </p>
+    </div>
+  </div>
+</section>
+<style>
+  .about { display: grid; gap: 32px; align-items: center; }
+  .about__photo { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 4.4; box-shadow: var(--shadow); max-width: 460px; width: 100%; }
+  .about__photo :global(.photo) { height: 100%; }
+  .lead { font-size: 1.15rem; }
+  .about__social { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; font-weight: 600; }
+  .chip { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 999px; background: #fff; border: 1.5px solid var(--line); text-decoration: none; color: var(--plum); font-size: .92rem; }
+  .chip:hover { border-color: var(--pink); color: var(--plum); }
+  @media (min-width: 960px) { .about { grid-template-columns: .8fr 1.2fr; gap: 64px; } }
+</style>

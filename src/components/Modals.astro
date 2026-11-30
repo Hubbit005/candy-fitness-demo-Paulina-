@@ -1,0 +1,140 @@
+---
+import { url } from '../lib/utils';
+// Modale: zapis na zajęcia (grafik) i płatność demo (karnety, pakiety PT).
+const close = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const check = `<svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1F9B78" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+---
+<!-- ZAPIS NA ZAJĘCIA -->
+<dialog class="modal" id="booking-modal" aria-labelledby="booking-title">
+  <div class="modal__head">
+    <h2 id="booking-title" data-title>Zapis na zajęcia</h2>
+    <button class="icon-btn" type="button" aria-label="Zamknij okno" data-modal-close set:html={close}></button>
+  </div>
+  <div class="modal__body">
+    <div data-step="form">
+      <div class="summary" data-summary></div>
+      <form novalidate data-booking-form>
+        <div class="form-alert" role="alert" data-form-alert></div>
+        <div class="field">
+          <label for="bk-name">Imię</label>
+          <input id="bk-name" name="name" type="text" autocomplete="given-name" required minlength="2" />
+          <span class="field-error" id="bk-name-err"></span>
+        </div>
+        <div class="field">
+          <label for="bk-phone">Telefon</label>
+          <input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="np. 600 100 200" />
+          <span class="field-error" id="bk-phone-err"></span>
+        </div>
+        <div class="field">
+          <label for="bk-email">E-mail</label>
+          <input id="bk-email" name="email" type="email" inputmode="email" autocomplete="email" required />
+          <span class="field-error" id="bk-email-err"></span>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="consent" required />
+          <span>Zgadzam się na przetwarzanie moich danych przez Candy Fitness Paulina Szymko w celu obsługi zapisu na zajęcia.</span>
+        </label>
+        <span class="field-error" data-consent-err></span>
+        <button type="submit" class="btn btn--block" data-submit>Rezerwuję miejsce</button>
+        <p class="tiny">Demo: dane zostają tylko w Twojej przeglądarce i nigdzie nie są wysyłane.</p>
+      </form>
+    </div>
+    <div data-step="done" hidden>
+      <div class="success">
+        <div class="success__icon" set:html={check}></div>
+        <h3 data-done-title>Do zobaczenia na zajęciach! 💗</h3>
+        <p class="muted" data-done-text></p>
+      </div>
+      <div class="summary" data-done-summary></div>
+      <div class="stack">
+        <button type="button" class="btn btn--block" data-ics>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Dodaj do kalendarza
+        </button>
+        <button type="button" class="btn btn--ghost btn--block" data-modal-close>Zamknij</button>
+      </div>
+      <p class="tiny">W wersji produkcyjnej klientka dostaje też potwierdzenie SMS lub e-mail, a prowadząca widzi listę w panelu.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- PŁATNOŚĆ DEMO -->
+<dialog class="modal" id="payment-modal" aria-labelledby="payment-title">
+  <div class="modal__head">
+    <h2 id="payment-title">Płatność online</h2>
+    <button class="icon-btn" type="button" aria-label="Zamknij okno" data-modal-close set:html={close}></button>
+  </div>
+  <div class="modal__body">
+    <div data-step="form">
+      <div class="summary" data-pay-summary></div>
+      <!--
+        STRIPE: w wersji produkcyjnej ten formularz zastępuje przekierowanie do Stripe Checkout.
+        1) Endpoint serwerowy (np. Netlify/Cloudflare Function) tworzy Checkout Session
+           z metodami płatności ['blik', 'card', 'p24'] i ceną z src/data/pricing.json.
+        2) Tutaj: fetch('/api/checkout', { method: 'POST', body: JSON.stringify({ productId }) })
+           → window.location.href = session.url
+        3) success_url / cancel_url wracają na tę stronę z parametrem ?paid=1.
+        Zobacz też src/scripts/payment.ts (funkcja handlePay).
+      -->
+      <form novalidate data-pay-form>
+        <div class="form-alert" role="alert" data-pay-alert></div>
+        <fieldset class="methods">
+          <legend class="label">Metoda płatności</legend>
+          <label class="method">
+            <input type="radio" name="method" value="blik" checked />
+            <span class="method__box"><strong>BLIK</strong><small>kod z aplikacji banku</small></span>
+          </label>
+          <label class="method">
+            <input type="radio" name="method" value="card" />
+            <span class="method__box"><strong>Karta</strong><small>Visa, Mastercard</small></span>
+          </label>
+          <label class="method">
+            <input type="radio" name="method" value="p24" />
+            <span class="method__box"><strong>Przelewy24</strong><small>szybki przelew</small></span>
+          </label>
+        </fieldset>
+        <div class="field" data-blik-field>
+          <label for="pay-blik">Kod BLIK</label>
+          <input id="pay-blik" name="blik" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000" />
+          <span class="field-error" id="pay-blik-err"></span>
+        </div>
+        <p class="method-note" data-method-note hidden></p>
+        <div class="field">
+          <label for="pay-email">E-mail do potwierdzenia</label>
+          <input id="pay-email" name="email" type="email" inputmode="email" autocomplete="email" required />
+          <span class="field-error" id="pay-email-err"></span>
+        </div>
+        <button type="submit" class="btn btn--block" data-pay-submit>Zapłać</button>
+        <p class="tiny">Wersja demo: żadne pieniądze nie są pobierane, a dane nie opuszczają przeglądarki.</p>
+      </form>
+    </div>
+    <div data-step="done" hidden>
+      <div class="success">
+        <div class="success__icon" set:html={check}></div>
+        <h3>Płatność przyjęta (demo)</h3>
+        <p class="muted" data-pay-done-text></p>
+      </div>
+      <div class="summary" data-pay-done-summary></div>
+      <div class="stack">
+        <a class="btn btn--block" href={url("#grafik")} data-modal-close data-no-return data-go-schedule>Przejdź do grafiku</a>
+        <button type="button" class="btn btn--ghost btn--block" data-modal-close>Zamknij</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .tiny { font-size: .8rem; color: var(--muted); margin: 12px 0 0; text-align: center; }
+  .muted { color: var(--muted); }
+  .stack { display: grid; gap: 10px; }
+  .methods { border: 0; padding: 0; margin: 0 0 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .methods legend { font-weight: 600; font-size: .92rem; margin-bottom: 8px; padding: 0; }
+  .method { position: relative; cursor: pointer; }
+  .method input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .method__box { display: grid; gap: 2px; text-align: center; padding: 12px 6px; min-height: 72px; align-content: center; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; transition: border-color .2s, background-color .2s, transform .2s var(--ease); }
+  .method__box strong { font-family: var(--font-head); font-size: 1rem; }
+  .method__box small { font-size: .72rem; color: var(--muted); line-height: 1.25; }
+  .method input:checked + .method__box { border-color: var(--pink-dark); background: var(--pink-soft); transform: translateY(-2px); }
+  .method input:focus-visible + .method__box { outline: 3px solid var(--pink-dark); outline-offset: 2px; }
+  .method-note { background: var(--bg); border-radius: 12px; padding: 10px 14px; font-size: .88rem; color: var(--muted); }
+</style>

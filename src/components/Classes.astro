@@ -1,0 +1,51 @@
+---
+import classes from '../data/classes.json';
+import Photo from './Photo.astro';
+const levels = ['', 'spokojnie', 'średnio', 'mocno'];
+---
+<section class="section" id="zajecia" aria-labelledby="zajecia-title">
+  <div class="container">
+    <div class="classes-top">
+      <div class="section-head reveal">
+        <p class="eyebrow">Rodzaje zajęć</p>
+        <h2 id="zajecia-title">Zajęcia na każdy humor</h2>
+        <p>Kropki pokazują intensywność. Nie wiesz, od czego zacząć? Wybierz zajęcia z jedną lub dwiema kropkami i daj znać, że jesteś pierwszy raz.</p>
+      </div>
+      <div class="classes-photo reveal">
+        <Photo file="pilates.webp" alt="Zajęcia pilates w Candy Fitness" caption="zdjęcie z zajęć pilates" width={900} height={600} />
+      </div>
+    </div>
+    <ul class="classes-grid">
+      {classes.map((c, i) => (
+        <li class="class-card card reveal" style={`transition-delay:${(i % 3) * 60}ms`}>
+          <div class="class-card__head">
+            <h3>{c.name}</h3>
+            <span class="level">
+              <span class="dots" aria-hidden="true">{[1, 2, 3].map((n) => <i class:list={{ on: n <= c.intensity }}></i>)}</span>
+              <span>{levels[c.intensity]}<span class="sr-only">, intensywność {c.intensity} z 3</span></span>
+            </span>
+          </div>
+          <p>{c.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .classes-top { display: grid; gap: 24px; margin-bottom: 32px; align-items: end; }
+  .classes-top .section-head { margin-bottom: 0; }
+  .classes-photo { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 10; box-shadow: var(--shadow); }
+  .classes-photo :global(.photo) { height: 100%; }
+  .classes-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .class-card { padding: 20px; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+  .class-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .class-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+  .class-card h3 { margin: 0; }
+  .class-card p { margin: 0; color: var(--muted); font-size: .97rem; }
+  .level { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: .75rem; color: var(--muted); white-space: nowrap; flex: none; }
+  @media (min-width: 720px) { .classes-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) {
+    .classes-top { grid-template-columns: 1.1fr .9fr; gap: 56px; }
+    .classes-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  }
+</style>

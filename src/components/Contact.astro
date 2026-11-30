@@ -1,0 +1,61 @@
+---
+import site from '../data/site.json';
+const icon = {
+  pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/>',
+  phone: '<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/>',
+  fb: '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  ig: '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/>',
+};
+const items = [
+  { i: icon.pin, label: 'Adres', value: `${site.address.street}, ${site.address.city}`, href: site.mapLink, ext: true },
+  { i: icon.phone, label: 'Telefon', value: site.phone, href: site.phoneHref },
+  { i: icon.mail, label: 'E-mail', value: site.email, href: `mailto:${site.email}` },
+  { i: icon.fb, label: 'Facebook', value: 'twojtrenerpaulinaszymko', href: site.facebook, ext: true },
+  { i: icon.ig, label: 'Instagram', value: '@paulina.szymko.fitness', href: site.instagram, ext: true },
+];
+---
+<section class="section section--white" id="kontakt" aria-labelledby="contact-title">
+  <div class="container contact">
+    <div class="reveal">
+      <p class="eyebrow">Kontakt</p>
+      <h2 id="contact-title">Wpadnij do studia</h2>
+      <p class="muted">Masz pytanie przed pierwszymi zajęciami? Zadzwoń albo napisz.</p>
+      <!-- TODO: [DO UZUPEŁNIENIA] godziny otwarcia / kontaktu telefonicznego, kod pocztowy, wskazówki dojazdu i parking -->
+      <ul class="contact__list">
+        {items.map((x) => (
+          <li>
+            <span class="contact__icon"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" set:html={x.i}></svg></span>
+            <span>
+              <span class="contact__label">{x.label}</span>
+              <a href={x.href} {...(x.ext ? { target: '_blank', rel: 'noopener' } : {})}>{x.value}</a>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div class="todo-box">Tu dodamy wskazówki dojazdu i informację o parkingu</div>
+    </div>
+    <div class="map reveal">
+      <iframe
+        src={site.mapEmbed}
+        title="Mapa: Candy Fitness, ul. Szarych Szeregów 1b/3, Gorzów Wielkopolski"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+</section>
+<style>
+  .contact { display: grid; gap: 32px; }
+  .muted { color: var(--muted); }
+  .contact__list { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 10px; }
+  .contact__list li { display: flex; gap: 14px; align-items: center; background: var(--bg); border-radius: var(--r); padding: 14px 16px; }
+  .contact__icon { flex: none; width: 46px; height: 46px; border-radius: 14px; background: #fff; color: var(--pink-dark); display: grid; place-items: center; box-shadow: var(--shadow-sm); }
+  .contact__label { display: block; font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  .contact__list a { font-weight: 600; color: var(--plum); text-decoration: none; word-break: break-word; }
+  .contact__list a:hover { color: var(--pink-ink); text-decoration: underline; }
+  .map { border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow); min-height: 340px; background: var(--pink-soft); }
+  .map iframe { width: 100%; height: 100%; min-height: 340px; border: 0; display: block; }
+  @media (min-width: 960px) { .contact { grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: stretch; } .map, .map iframe { min-height: 520px; } }
+</style>

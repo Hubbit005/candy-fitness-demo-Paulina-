@@ -1,0 +1,166 @@
+---
+// Grafik tygodniowy. Dane: src/data/schedule.json + classes.json.
+// Liczniki miejsc, daty i stany kart uzupełnia skrypt src/scripts/schedule.ts.
+import schedule from '../data/schedule.json';
+import classes from '../data/classes.json';
+
+const byId = Object.fromEntries(classes.map((c) => [c.id, c]));
+const slotId = (dayKey: string, time: string) => `${dayKey}-${time.replace(':', '')}`;
+---
+<section class="section schedule" id="grafik" aria-labelledby="grafik-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Grafik</p>
+      <h2 id="grafik-title">Wybierz zajęcia i zapisz się w&nbsp;30&nbsp;sekund</h2>
+      <p>Widzisz, ile miejsc zostało. Klikasz, wpisujesz imię i telefon, gotowe. Bez arkusza i bez czekania na odpowiedź na Messengerze.</p>
+    </div>
+
+    <div class="week-switch reveal" role="group" aria-label="Wybór tygodnia">
+      <button type="button" class="week-btn" data-week="0" aria-pressed="true">Ten tydzień</button>
+      <button type="button" class="week-btn" data-week="1" aria-pressed="false">Następny tydzień</button>
+    </div>
+
+    <div class="day-tabs" role="tablist" aria-label="Dni tygodnia">
+      {schedule.days.map((d, i) => (
+        <button
+          type="button"
+          class="day-tab"
+          role="tab"
+          id={`tab-${d.key}`}
+          aria-controls={`panel-${d.key}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          data-day-tab={d.key}
+        >
+          <span class="day-tab__short">{d.short}</span>
+          <span class="day-tab__date" data-day-date={d.key}>&nbsp;</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="week-grid" data-schedule-root>
+      {schedule.days.map((d, i) => (
+        <div class:list={['day', { 'is-active': i === 0 }]} role="tabpanel" id={`panel-${d.key}`} aria-labelledby={`tab-${d.key}`} data-day-panel={d.key} tabindex="-1">
+          <h3 class="day__title">{d.label} <span class="day__date" data-day-date={d.key}></span></h3>
+          <ul class="slots">
+            {d.classes.map((c) => {
+              const info = byId[c.classId];
+              const id = slotId(d.key, c.time);
+              return (
+                <li
+                  class="slot"
+                  data-slot={id}
+                  data-weekday={d.weekday}
+                  data-time={c.time}
+                  data-class-id={c.classId}
+                  data-class-name={info.name}
+                  data-instructor={c.instructor}
+                  data-duration={info.durationMin}
+                >
+                  <div class="slot__top">
+                    <span class="slot__time">{c.time}</span>
+                    <span class="dots" title={`Intensywność ${info.intensity} z 3`}>
+                      <span class="sr-only">Intensywność {info.intensity} z 3</span>
+                      {[1, 2, 3].map((n) => <i class:list={{ on: n <= info.intensity }} aria-hidden="true"></i>)}
+                    </span>
+                  </div>
+                  <p class="slot__name">{info.name}</p>
+                  <p class="slot__who">Prowadzi: {c.instructor}</p>
+                  <div class="slot__bar" aria-hidden="true"><span data-bar></span></div>
+                  <p class="slot__status" data-status aria-live="polite">Sprawdzam miejsca…</p>
+                  <div class="slot__actions">
+                    <button type="button" class="btn btn--sm btn--block" data-book disabled>
+                      Zapisz się<span class="sr-only">: {info.name}, {d.label.toLowerCase()} {c.time}</span>
+                    </button>
+                    <button type="button" class="link-btn" data-cancel hidden>Odwołaj rezerwację</button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <p class="privacy-note reveal">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      Lista uczestników jest widoczna tylko dla prowadzącej.
+    </p>
+  </div>
+</section>
+
+<style>
+  .schedule { background: var(--white); }
+  .week-switch { display: inline-flex; background: var(--bg); border-radius: 999px; padding: 4px; margin-bottom: 18px; border: 1px solid var(--line); }
+  .week-btn { border: 0; background: transparent; padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: .9rem; cursor: pointer; color: var(--muted); min-height: 44px; transition: background-color .2s, color .2s; }
+  .week-btn[aria-pressed="true"] { background: var(--plum); color: #fff; }
+
+  .day-tabs {
+    position: relative;
+    display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; margin: 0 calc(var(--gutter) * -1) 8px;
+    padding-left: var(--gutter); padding-right: var(--gutter); scrollbar-width: none;
+  }
+  .day-tabs::-webkit-scrollbar { display: none; }
+  .day-tab {
+    flex: 1 0 50px; scroll-snap-align: start; min-width: 50px; min-height: 62px; display: grid; place-items: center; gap: 0;
+    border: 1.5px solid var(--line); background: var(--white); border-radius: 18px; padding: 8px 10px; cursor: pointer;
+    transition: background-color .2s, border-color .2s, transform .2s var(--ease);
+  }
+  .day-tab__short { font-family: var(--font-head); font-weight: 800; font-size: 1.15rem; line-height: 1.1; }
+  .day-tab__date { font-size: .75rem; color: var(--muted); }
+  .day-tab[aria-selected="true"] { background: var(--pink-dark); border-color: var(--pink-dark); color: #fff; transform: translateY(-2px); box-shadow: 0 10px 20px -10px rgba(214, 51, 127, .8); }
+  .day-tab[aria-selected="true"] .day-tab__date { color: #fff; }
+
+  .day { display: none; }
+  .day.is-active { display: block; animation: fade .35s var(--ease); }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .day:focus { outline: none; }
+  .day__title { font-size: 1.35rem; margin: 6px 0 14px; display: flex; align-items: baseline; gap: 8px; }
+  .day__date { font-family: var(--font-body); font-size: .9rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+
+  .slot {
+    background: var(--bg); border-radius: var(--r); padding: 16px 16px 14px; border: 1.5px solid transparent;
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s;
+  }
+  .slot:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--line); }
+  .slot__top { display: flex; justify-content: space-between; align-items: center; }
+  .slot__time { font-family: var(--font-head); font-weight: 800; font-size: 1.5rem; line-height: 1; }
+  .slot__name { font-family: var(--font-head); font-weight: 700; font-size: 1.12rem; line-height: 1.2; margin: 8px 0 2px; }
+  .slot__who { font-size: .88rem; color: var(--muted); margin: 0 0 12px; }
+  .slot__bar { height: 8px; background: var(--white); border-radius: 999px; overflow: hidden; }
+  .slot__bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--pink), var(--pink-dark)); border-radius: inherit; transition: width .6s var(--ease); }
+  .slot__status { font-size: .88rem; font-weight: 600; margin: 8px 0 12px; display: flex; align-items: baseline; gap: 6px; min-height: 1.4em; }
+  .slot__status::before { content: ""; align-self: center; width: 9px; height: 9px; border-radius: 50%; background: var(--mint); flex: none; }
+  .slot__actions { display: grid; gap: 4px; }
+  .link-btn { background: none; border: 0; color: var(--pink-ink); font-size: .85rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 8px; min-height: 36px; }
+
+  :global(.slot.is-low) .slot__status::before { background: #FFB547; }
+  :global(.slot.is-full) .slot__status::before { background: var(--pink-dark); }
+  :global(.slot.is-full) .slot__bar span { background: var(--plum); }
+  :global(.slot.is-mine) { border-color: var(--mint); background: #F1FCF8; }
+  :global(.slot.is-mine) .slot__status::before { background: #1F9B78; }
+  :global(.slot.is-past) { background: #F6F1F4; }
+  :global(.slot.is-past) .slot__time, :global(.slot.is-past) .slot__name, :global(.slot.is-past) .slot__status { color: #6E6170; }
+  :global(.slot.is-past) .slot__bar span { background: #CDBFC8; }
+  :global(.slot.is-past) .dots { opacity: .5; }
+  :global(.slot.is-past):hover { transform: none; box-shadow: none; border-color: transparent; }
+  :global(.slot.is-past) .slot__status::before { background: #BBAAB6; }
+
+  .privacy-note { display: flex; align-items: center; gap: 8px; margin: 28px 0 0; color: var(--muted); font-size: .92rem; }
+
+  @media (min-width: 1100px) {
+    .schedule .container { max-width: 1340px; }
+    .slot__status { font-size: .82rem; }
+    .day-tabs { display: none; }
+    .week-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+    .day { display: block; }
+    .day.is-active { animation: none; }
+    .day__title { flex-direction: column; gap: 2px; font-size: 1.15rem; padding: 0 4px; }
+    .day__date { font-size: .8rem; }
+    .slots { gap: 12px; }
+    .slot { padding: 14px 12px 10px; }
+    .slot__time { font-size: 1.3rem; }
+    .slot__name { font-size: 1rem; }
+  }
+</style>

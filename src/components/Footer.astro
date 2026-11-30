@@ -1,0 +1,48 @@
+---
+import site from '../data/site.json';
+import CandyIcon from './CandyIcon.astro';
+import { url } from '../lib/utils';
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <a class="flogo" href={url('')}><CandyIcon size={32} /> Candy Fitness</a>
+      <p class="fmuted">Zajęcia w małych grupach i treningi personalne w prywatnym studio. {site.hashtag}</p>
+    </div>
+    <div>
+      <h2 class="fh">Kontakt</h2>
+      <ul class="flist">
+        <li>{site.address.street}, {site.address.city}</li>
+        <li><a href={site.phoneHref}>{site.phone}</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="fh">Na skróty</h2>
+      <ul class="flist">
+        <li><a href={url('#grafik')}>Grafik i zapisy</a></li>
+        <li><a href={url('#cennik')}>Cennik</a></li>
+        <li><a href={url('#trening-personalny')}>Trening personalny</a></li>
+        <li><a href={url('#dolacz')}>Praca w Candy</a></li>
+        <li><a href={site.facebook} target="_blank" rel="noopener">Facebook</a> · <a href={site.instagram} target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container fbottom">
+    <span>© {site.copyrightYear} {site.name}</span>
+    <span class="fcredit">{site.credit}</span>
+  </div>
+</footer>
+<style>
+  .footer { background: var(--plum); color: #F6E1EB; padding: 56px 0 120px; }
+  .footer a { color: #fff; text-decoration: none; }
+  .footer a:hover { color: #FFB8D8; text-decoration: underline; }
+  .footer__grid { display: grid; gap: 32px; }
+  .flogo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 800; font-size: 1.4rem; margin-bottom: 10px; }
+  .fmuted { color: #D9BFD0; max-width: 340px; font-size: .95rem; }
+  .fh { font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; color: #FFB8D8; font-family: var(--font-body); font-weight: 600; margin-bottom: 12px; }
+  .flist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: .95rem; }
+  .fbottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .14); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: .85rem; color: #D9BFD0; }
+  .fcredit { font-size: .8rem; }
+  @media (min-width: 820px) { .footer__grid { grid-template-columns: 1.4fr 1fr 1fr; } .footer { padding-bottom: 40px; } }
+</style>

@@ -1,0 +1,11 @@
+---
+// Własny rysunek cukierka (logo / favicon).
+interface Props { size?: number; class?: string; }
+const { size = 28, class: cls = '' } = Astro.props;
+---
+<svg class={cls} width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <path d="M14 32 3 21v22z" fill="#D6337F" />
+  <path d="M50 32l11-11v22z" fill="#D6337F" />
+  <ellipse cx="32" cy="32" rx="20" ry="15" fill="#FF4D9D" />
+  <path d="M22 20c4 6 4 18 0 24M32 17c4 7 4 23 0 30M42 20c4 6 4 18 0 24" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".85" />
+</svg>

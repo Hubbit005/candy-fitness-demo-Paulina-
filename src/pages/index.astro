@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Schedule from '../components/Schedule.astro';
+import Classes from '../components/Classes.astro';
+import FirstTime from '../components/FirstTime.astro';
+import Pricing from '../components/Pricing.astro';
+import Personal from '../components/Personal.astro';
+import About from '../components/About.astro';
+import Reviews from '../components/Reviews.astro';
+import Join from '../components/Join.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+import Modals from '../components/Modals.astro';
+
+import site from '../data/site.json';
+import schedule from '../data/schedule.json';
+import pricing from '../data/pricing.json';
+
+// Dane dla skryptów w przeglądarce (jedno źródło prawdy: pliki JSON w src/data/).
+const pageData = {
+  capacity: schedule.capacity,
+  randomTakenMin: schedule.randomTakenMin,
+  randomTakenMax: schedule.randomTakenMax,
+  personal: {
+    sessionMin: pricing.personal.sessionMin,
+    slotStepMin: pricing.personal.slotStepMin,
+    daysAhead: pricing.personal.daysAhead,
+    availability: pricing.personal.availability,
+  },
+  products: Object.fromEntries([
+    ...pricing.passes.map((p) => [p.id, { id: p.id, name: p.name, price: p.price, unit: p.unit, kind: 'pass' }]),
+    ...pricing.personal.packages.map((p) => [p.id, { id: p.id, name: p.name, price: p.price, unit: p.unit, kind: 'pt' }]),
+  ]),
+  site: { name: site.name, street: site.address.street, city: site.address.city, phone: site.phone },
+};
+
+const title = 'Candy Fitness Gorzów – zajęcia fitness w małych grupach i trening personalny';
+const description = 'Zajęcia fitness do 10 osób i trening personalny w prywatnym studio w Gorzowie Wlkp. Sprawdź grafik i zapisz się online w 30 sekund.';
+---
+<Base title={title} description={description}>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Schedule />
+    <Classes />
+    <FirstTime />
+    <Pricing />
+    <Personal />
+    <About />
+    <Reviews />
+    <Join />
+    <Contact />
+  </main>
+  <Footer />
+  <MobileBar />
+  <Modals />
+  <script type="application/json" id="candy-data" set:html={JSON.stringify(pageData)}></script>
+  <script>
+    import '../scripts/main.ts';
+  </script>
+</Base>

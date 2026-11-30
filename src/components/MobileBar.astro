@@ -1,0 +1,21 @@
+---
+import site from '../data/site.json';
+import { url } from '../lib/utils';
+---
+<div class="mbar" aria-label="Szybkie akcje">
+  <a class="btn mbar__main" href={url('#grafik')}>Zapisz się</a>
+  <a class="btn btn--ghost mbar__call" href={site.phoneHref} aria-label={`Zadzwoń: ${site.phone}`}>
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    Zadzwoń
+  </a>
+</div>
+<style>
+  .mbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line); box-shadow: 0 -8px 24px -16px rgba(43, 16, 38, .35);
+  }
+  .mbar .btn { min-height: 50px; }
+  @media (min-width: 820px) { .mbar { display: none; } }
+</style>
